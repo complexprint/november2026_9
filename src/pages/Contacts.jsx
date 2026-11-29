@@ -7,6 +7,7 @@ import { companyInfo } from '../data/mock';
 import { Phone, Mail, MapPin, Send, Clock, MessageCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
+import MaxIcon from '../components/MaxIcon';
 import { Badge } from '../components/ui/badge';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useRepairRequestModal } from '../components/RepairRequestModal';
@@ -62,7 +63,7 @@ const Contacts = () => {
           </div>
 
           {/* Contact Cards */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-12">
             {/* Telegram */}
             <Card className="hover:shadow-xl transition-shadow cursor-pointer border-0 shadow-lg" onClick={openTelegram}>
               <CardContent className="p-6 text-center">
@@ -72,6 +73,21 @@ const Contacts = () => {
                 <h3 className="font-bold text-lg text-gray-900 mb-2">Telegram</h3>
                 <p className="text-brand-600 font-medium hover:underline">@complexprint_mos</p>
                 <p className="text-gray-500 text-sm mt-2">Быстрые ответы</p>
+              </CardContent>
+            </Card>
+
+            {/* Мессенджер MAX */}
+            <Card
+              className="hover:shadow-xl transition-shadow cursor-pointer border-0 shadow-lg"
+              onClick={() => window.open(companyInfo.max || 'https://max.ru/', '_blank', 'noopener')}
+            >
+              <CardContent className="p-6 text-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400 rounded-full flex items-center justify-center mx-auto mb-4 p-3 shadow-md">
+                  <MaxIcon size={40} className="w-full h-full text-white" />
+                </div>
+                <h3 className="font-bold text-lg text-gray-900 mb-2">Мессенджер MAX</h3>
+                <p className="text-indigo-600 font-medium hover:underline">+7 (991) 185-72-89</p>
+                <p className="text-gray-500 text-sm mt-2">Поиск по номеру в MAX</p>
               </CardContent>
             </Card>
 
@@ -187,6 +203,32 @@ const Contacts = () => {
                     <div>
                       <div className="font-semibold text-gray-900">Telegram канал</div>
                       <div className="text-sm text-gray-500">@complexprint_mos</div>
+                    </div>
+                  </a>
+                  <a 
+                    href={companyInfo.max || 'https://max.ru/'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-indigo-50/70 rounded-xl hover:bg-indigo-100/70 transition-colors"
+                  >
+                    <div className="w-6 h-6 rounded-md overflow-hidden flex items-center justify-center shrink-0">
+                      <MaxIcon size={24} />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900">Мессенджер MAX (Макс)</div>
+                      <div className="text-sm text-gray-500">+7 (991) 185-72-89</div>
+                    </div>
+                  </a>
+                  <a 
+                    href="https://wa.me/79911857289"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-emerald-50/70 rounded-xl hover:bg-emerald-100/70 transition-colors"
+                  >
+                    <MessageCircle className="w-6 h-6 text-emerald-600 shrink-0" />
+                    <div>
+                      <div className="font-semibold text-gray-900">WhatsApp</div>
+                      <div className="text-sm text-gray-500">+7 (991) 185-72-89</div>
                     </div>
                   </a>
                   <a 

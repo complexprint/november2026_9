@@ -6,6 +6,9 @@ export const companyInfo = {
   email: "info@complexprint.ru",
   address: "г. Москва, Абрамцевская 11 к1 стр3",
   telegram: "https://t.me/complexprint_mos",
+  whatsapp: "https://wa.me/79911857289",
+  max: "https://max.ru/",
+  maxPhone: "+7 (991) 185-72-89",
   description: "Экономьте на обслуживании печатного оборудования и продлевайте срок его службы с помощью наших профессиональных услуг."
 };
 

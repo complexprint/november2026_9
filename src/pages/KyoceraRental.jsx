@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { seoMeta } from "../data/seoMeta";
 import { Link } from 'react-router-dom';
+import MaxIcon from '../components/MaxIcon';
 import {
   Printer,
   FileText,
@@ -519,6 +520,27 @@ const KyoceraRental = () => {
                   >
                     <MessageCircle size={16} />
                     WhatsApp
+                  </a>
+                  <span className="text-brand-200/40">•</span>
+                  <a
+                    href="https://t.me/complexprint_mos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <Send size={15} />
+                    Telegram
+                  </a>
+                  <span className="text-brand-200/40">•</span>
+                  <a
+                    href="https://max.ru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    title="Мессенджер MAX: +7 (991) 185-72-89"
+                  >
+                    <MaxIcon size={16} />
+                    MAX (+7 991 185-72-89)
                   </a>
                   <span className="text-brand-200/40">•</span>
                   <a

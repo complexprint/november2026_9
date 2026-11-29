@@ -120,6 +120,16 @@ const Footer = () => {
                   <Send size={14} className="text-white" />
                 </a>
                 <a
+                  href="https://max.ru/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="MAX (+7 991 185-72-89)"
+                  title="Мессенджер MAX: +7 (991) 185-72-89"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-indigo-600 border border-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 overflow-hidden"
+                >
+                  <MaxIcon size={28} />
+                </a>
+                <a
                   href="https://dzen.ru/complexprint"
                   target="_blank"
                   rel="noopener noreferrer"

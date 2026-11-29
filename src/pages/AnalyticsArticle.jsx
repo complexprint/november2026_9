@@ -182,10 +182,11 @@ const renderParagraph = (p, idx) => {
     return <InlineCta key={idx} {...p} />;
   }
   if (p.type === "image") {
+    const imgSrc = p.src?.startsWith("/public/") ? p.src.replace(/^\/public/, "") : p.src;
     return (
       <figure key={idx} className="my-8">
         <img
-          src={p.src}
+          src={imgSrc}
           alt={p.alt || ""}
           loading="lazy"
           className="w-full rounded-2xl shadow-md"

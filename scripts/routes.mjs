@@ -59,6 +59,18 @@ export const ROUTES = [
   { path: "/analytics", priority: 0.85, changefreq: "weekly" },
 
   {
+    path: "/analytics/poryadok-v-pechati-ofis-70-150-chelovek-bez-zameny-parka",
+    priority: 0.85,
+    changefreq: "monthly",
+    images: [
+      {
+        loc: "https://complexprint.ru/images/analytics/office-70-150-order-cover.jpg",
+        title: "Семь кругов тонера в офисе на сто десять человек: как навести порядок без покупки новых принтеров",
+      },
+    ],
+  },
+
+  {
     path: "/analytics/kakoj-printer-vybrat-dlya-ofisa-2026-kyocera-hp-pantum",
     priority: 0.8,
     changefreq: "monthly",
