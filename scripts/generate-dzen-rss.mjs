@@ -18,10 +18,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUILD_DIR = path.resolve(__dirname, "..", "build");
 const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
 
-// По умолчанию статьи размечаются с native-draft, чтобы попадать в «Черновики»
-// Студии Дзена для проверки перед публикацией. Для прямой публикации без черновиков
-// передайте флаг --no-draft или переменную DZEN_DRAFT=false.
-const isDraft = !process.argv.includes("--no-draft") && process.env.DZEN_DRAFT !== "false";
+// По умолчанию статьи публикуются в Дзене сразу (без native-draft).
+// Чтобы отправлять их в «Черновики», передайте флаг --draft или переменную DZEN_DRAFT=true.
+const isDraft = process.argv.includes("--draft") || process.env.DZEN_DRAFT === "true";
 
 function escapeXml(s) {
   if (!s) return "";
