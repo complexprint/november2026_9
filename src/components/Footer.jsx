@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { companyInfo } from '../data/mock';
 import CompanyDetailsModal from './CompanyDetailsModal';
+import MaxIcon from './MaxIcon';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { smartScrollTo } from '../utils/smartScrollTo';
 import { useRepairRequestModal } from './RepairRequestModal';

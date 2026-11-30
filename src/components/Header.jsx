@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Mail, Clock, Send, MessageCircle } from 'lucide-react';
 import { Button } from './ui/button';
+import MaxIcon from './MaxIcon';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   DropdownMenu,

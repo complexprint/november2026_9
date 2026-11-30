@@ -28,6 +28,7 @@ import {
   X as XIcon,
   Phone,
   Mail,
+  Send,
   MessageCircle,
   ArrowRight,
   Star,

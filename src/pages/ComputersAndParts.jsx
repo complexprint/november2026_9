@@ -22,12 +22,14 @@ import {
   Phone,
   Mail,
   MessageCircle,
+  Send,
   ArrowRight,
   Check,
 } from 'lucide-react';
 import Header from '../components/Header';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { Button } from '../components/ui/button';
+import MaxIcon from '../components/MaxIcon';
 import { useRepairRequestModal } from '../components/RepairRequestModal';
 import { trackGoal } from '../utils/analytics';
 

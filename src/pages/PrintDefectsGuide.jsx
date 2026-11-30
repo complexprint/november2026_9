@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Badge } from '../components/ui/badge';
@@ -10,6 +11,7 @@ import { printDefects, problemTypes, manifestationTypes } from '../data/printDef
 import { useRepairRequestModal } from '../components/RepairRequestModal';
 
 const PrintDefectsGuide = () => {
+  const navigate = useNavigate();
   const { open: scrollToRepairForm } = useRepairRequestModal();
   const [selectedProblemType, setSelectedProblemType] = useState("Все проблемы");
   const [selectedManifestation, setSelectedManifestation] = useState("Все проявления");
