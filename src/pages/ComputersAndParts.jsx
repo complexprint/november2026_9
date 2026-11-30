@@ -579,7 +579,7 @@ const ComputersAndParts = () => {
                   </a>
                   <span className="text-brand-200/40">•</span>
                   <a
-                    href="https://max.ru/"
+                    href="https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 hover:text-white transition-colors"

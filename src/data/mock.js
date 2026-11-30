@@ -7,7 +7,7 @@ export const companyInfo = {
   address: "г. Москва, Абрамцевская 11 к1 стр3",
   telegram: "https://t.me/complexprint_mos",
   whatsapp: "https://wa.me/79911857289",
-  max: "https://max.ru/",
+  max: "https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0",
   maxPhone: "+7 (991) 185-72-89",
   description: "Экономьте на обслуживании печатного оборудования и продлевайте срок его службы с помощью наших профессиональных услуг."
 };

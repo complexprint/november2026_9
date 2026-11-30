@@ -79,7 +79,7 @@ const Contacts = () => {
             {/* Мессенджер MAX */}
             <Card
               className="hover:shadow-xl transition-shadow cursor-pointer border-0 shadow-lg"
-              onClick={() => window.open(companyInfo.max || 'https://max.ru/', '_blank', 'noopener')}
+              onClick={() => window.open(companyInfo.max || 'https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0', '_blank', 'noopener')}
             >
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400 rounded-full flex items-center justify-center mx-auto mb-4 p-3 shadow-md">
@@ -206,7 +206,7 @@ const Contacts = () => {
                     </div>
                   </a>
                   <a 
-                    href={companyInfo.max || 'https://max.ru/'}
+                    href={companyInfo.max || 'https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0'}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-4 bg-indigo-50/70 rounded-xl hover:bg-indigo-100/70 transition-colors"

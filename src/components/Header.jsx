@@ -106,7 +106,7 @@ const Header = () => {
               <a href="https://t.me/complexprint_mos" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="w-7 h-7 rounded-full bg-white/5 hover:bg-sky-500 border border-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
                 <Send size={14} className="text-white" />
               </a>
-              <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" aria-label="MAX (+7 991 185-72-89)" title="Мессенджер MAX: +7 (991) 185-72-89" className="w-7 h-7 rounded-full bg-white/5 hover:bg-indigo-600 border border-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 overflow-hidden">
+              <a href="https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0" target="_blank" rel="noopener noreferrer" aria-label="MAX (+7 991 185-72-89)" title="Мессенджер MAX: +7 (991) 185-72-89" className="w-7 h-7 rounded-full bg-white/5 hover:bg-indigo-600 border border-white/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 overflow-hidden">
                 <MaxIcon size={26} />
               </a>
               <a href="https://dzen.ru/complexprint" target="_blank" rel="noopener noreferrer" aria-label="Дзен" className="ml-1 px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-200 hover:text-white transition-all duration-200">
@@ -244,7 +244,7 @@ const Header = () => {
                     <a href="https://t.me/complexprint_mos" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center shadow-sm" aria-label="Telegram">
                       <Send size={14} className="text-white" />
                     </a>
-                    <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm" aria-label="MAX (+7 991 185-72-89)" title="MAX: +7 (991) 185-72-89">
+                    <a href="https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shadow-sm" aria-label="MAX (+7 991 185-72-89)" title="MAX: +7 (991) 185-72-89">
                       <MaxIcon size={32} />
                     </a>
                   </div>

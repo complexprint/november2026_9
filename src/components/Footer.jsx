@@ -121,7 +121,7 @@ const Footer = () => {
                   <Send size={14} className="text-white" />
                 </a>
                 <a
-                  href="https://max.ru/"
+                  href="https://max.ru/u/f9LHodD0cOK7JWMVkkONNSVaMbRTiJptnPafE6Bw9LWUzMtcvRdl2yy15N0"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="MAX (+7 991 185-72-89)"
