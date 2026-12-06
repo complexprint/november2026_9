@@ -59,6 +59,18 @@ export const ROUTES = [
   { path: "/analytics", priority: 0.85, changefreq: "weekly" },
 
   {
+    path: "/analytics/mfu-vmesto-printerov-v-bolshom-ofise-adf-dupleks-finishery-edo",
+    priority: 0.85,
+    changefreq: "monthly",
+    images: [
+      {
+        loc: "https://complexprint.ru/images/analytics/mfu-office-cover-accountant.jpg",
+        title: "Почему пачка бумаги на стекле сканера стоит дороже нового МФУ: история одного большого офиса",
+      },
+    ],
+  },
+
+  {
     path: "/analytics/poryadok-v-pechati-ofis-70-150-chelovek-bez-zameny-parka",
     priority: 0.85,
     changefreq: "monthly",

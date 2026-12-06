@@ -86,7 +86,7 @@ const InlineCta = ({ title, text, button }) => {
       className="my-10 p-6 md:p-8 rounded-2xl bg-brand-900 text-white shadow-lg border-l-4 border-signal"
     >
       <div className="text-lg md:text-xl font-bold mb-2">{title}</div>
-      <p className="text-white/80 text-[16px] leading-[1.7] mb-5">{text}</p>
+      <p className="text-white/80 text-[16px] leading-[1.7] mb-5">{renderInline(text)}</p>
       <button
         onClick={open}
         data-testid="article-inline-cta-button"
