@@ -166,6 +166,11 @@ function buildArticleContent(article) {
                   parts.push(`</ul>`);
                 }
                 break;
+              case "note":
+                parts.push(
+                  `<blockquote><p><b>${escapeXml(p.title || "")}</b><br/>${formatInlineMarkdown(p.text || "")}</p></blockquote>`
+                );
+                break;
               case "cta":
                 parts.push(
                   `<blockquote><p><b>${escapeXml(p.title || "")}</b><br/>${formatInlineMarkdown(p.text || "")}</p></blockquote>`

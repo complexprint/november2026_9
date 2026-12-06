@@ -17,6 +17,7 @@ import {
   Share2,
   Quote,
   MessageCircle,
+  Wrench,
 } from "lucide-react";
 import { articles, getArticleBySlug } from "../data/articles";
 import { useRepairRequestModal } from "../components/RepairRequestModal";
@@ -99,6 +100,32 @@ const InlineCta = ({ title, text, button }) => {
   );
 };
 
+// Нативная врезка внутри текста: короткий оффер со ссылками на коммерческие страницы
+const InlineNote = ({ label, title, text, link }) => (
+  <aside
+    data-testid="article-inline-note"
+    className="my-8 p-5 md:p-6 rounded-2xl border border-brand-200 bg-brand-50/60"
+  >
+    <div className="flex items-center gap-2 text-brand-700 text-xs font-semibold uppercase tracking-wide mb-2">
+      <Wrench className="w-4 h-4" />
+      {label || "Если узел уже шалит"}
+    </div>
+    {title && (
+      <div className="text-slate-900 text-lg font-bold leading-snug mb-2">{renderInline(title)}</div>
+    )}
+    <p className="text-slate-700 text-[16px] leading-[1.7]">{renderInline(text)}</p>
+    {link && (
+      <Link
+        to={link.href}
+        className="mt-4 inline-flex items-center gap-2 text-brand-700 font-semibold hover:text-brand-900"
+      >
+        {link.text}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    )}
+  </aside>
+);
+
 const renderParagraph = (p, idx) => {
   if (typeof p === "string") {
     return (
@@ -177,6 +204,9 @@ const renderParagraph = (p, idx) => {
         </table>
       </div>
     );
+  }
+  if (p.type === "note") {
+    return <InlineNote key={idx} {...p} />;
   }
   if (p.type === "cta") {
     return <InlineCta key={idx} {...p} />;
