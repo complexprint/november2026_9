@@ -141,6 +141,12 @@ export const articles = [
         "paragraphs": [
           "Чтобы не гадать на кофейной гуще, перед покупкой или переходом на [абонентское обслуживание](/abonentskoe-obsluzhivanie) или [покопийный контракт](/pokopiynoe-obsluzhivanie) удобно свести расчёт к простым величинам за месяц или год:",
           {
+            "type": "image",
+            "src": "/images/analytics/mfu-office-one-tap-documents.jpg",
+            "alt": "Редакторский комикс: один тап на МФУ, и документы летят в бухгалтерию",
+            "caption": "Один тап на МФУ, и документы уже у бухгалтерии."
+          },
+          {
             "type": "table",
             "headers": [
               "Что учитываем в расчёте",
