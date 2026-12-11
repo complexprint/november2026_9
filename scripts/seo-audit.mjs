@@ -56,10 +56,16 @@ if (fs.existsSync(BUILD)) {
   for (const file of files) {
     const html = fs.readFileSync(file, "utf8");
     const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    const d = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i);
+    // content берём до той же кавычки, что открыла атрибут (апостроф внутри "..." не обрывает текст)
+    const d = html.match(/<meta[^>]*name=["']description["'][^>]*content=(["'])([\s\S]*?)\1[^>]*>/i);
     const url = "/" + path.relative(BUILD, file).replace(/index\.html$/, "").replace(/\/$/, "");
     const noindex = /name=["']robots["'][^>]*noindex/i.test(html);
-    check(url || "/", t ? t[1].trim() : null, d ? d[1].trim() : null, { noindex });
+    // HTML-сущности (&quot; &amp; &#x27; …) считаем как один символ
+    const decode = (v) => v
+      .replace(/&quot;/g, '"').replace(/&#x27;|&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&amp;/g, "&");
+    check(url || "/", t ? decode(t[1].trim()) : null, d ? decode(d[2].trim()) : null, { noindex });
   }
 } else {
   mode = "source (build/ не найден)";
@@ -71,9 +77,18 @@ if (fs.existsSync(BUILD)) {
     check(m[1], m[2], m[3], { noindex: m[1] === "/404" });
   // articles.js
   const artSrc = fs.readFileSync(path.join(ROOT, "src/data/articles.js"), "utf8");
-  const reA = /slug:\s*"([^"]+)",\s*\n\s*seoTitle:\s*"((?:[^"\\]|\\.)*)",\s*\n\s*seoDescription:\s*\n?\s*"((?:[^"\\]|\\.)*)"/g;
-  while ((m = reA.exec(artSrc)) !== null)
-    check("article:" + m[1], m[2], m[3]);
+  // Ключи могут быть как без кавычек (slug:), так и в кавычках ("seoTitle":),
+  // значения — в двойных или одинарных кавычках. Поля ищем внутри каждой статьи.
+  const STR = String.raw`("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')`;
+  const field = (name) => new RegExp(String.raw`["']?${name}["']?\s*:\s*` + STR);
+  const unq = (v) => v.slice(1, -1).replace(/\\(["'\\])/g, "$1");
+  const chunks = artSrc.split(/(?<![\w"'])(?=["']?slug["']?\s*:)/).slice(1);
+  for (const chunk of chunks) {
+    const slug = chunk.match(field("slug"));
+    const t = chunk.match(field("seoTitle"));
+    const d = chunk.match(field("seoDescription"));
+    check("article:" + (slug ? unq(slug[1]) : "?"), t ? unq(t[1]) : null, d ? unq(d[1]) : null);
+  }
 }
 
 for (const [t, ids] of Object.entries(titles))
