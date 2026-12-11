@@ -178,6 +178,7 @@ const Header = () => {
                 <DropdownMenuContent className="bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl rounded-xl p-1.5 min-w-[230px]">
                   <DropdownMenuItem onClick={() => goToPage('/arenda-kyocera-m2035dn')} className={dropdownItemCls}>Аренда МФУ Kyocera M2035dn</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => goToPage('/komputery-i-komplektuyushchie')} className={dropdownItemCls}>Компьютеры и комплектующие</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => goToPage('/it-autsorsing-partner')} className={dropdownItemCls}>ИТ-аутсорсинг (партнёр)</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => goToPage('/remont-printerov-xerox')} className={dropdownItemCls}>Ремонт Xerox</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => goToPage('/remont-printerov-hp')} className={dropdownItemCls}>Ремонт HP</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => goToPage('/remont-printerov-canon')} className={dropdownItemCls}>Ремонт Canon</DropdownMenuItem>
@@ -273,6 +274,7 @@ const Header = () => {
               <div className="px-4 py-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Услуги</div>
               <button onClick={() => goToPage('/arenda-kyocera-m2035dn')} className="px-6 py-3 text-left font-montserrat font-semibold text-brand-600 hover:bg-brand-50 transition-colors duration-200">Аренда МФУ Kyocera M2035dn</button>
               <button onClick={() => goToPage('/komputery-i-komplektuyushchie')} className="px-6 py-3 text-left font-montserrat font-semibold text-brand-600 hover:bg-brand-50 transition-colors duration-200">Компьютеры и комплектующие</button>
+              <button onClick={() => goToPage('/it-autsorsing-partner')} className="px-6 py-3 text-left font-montserrat font-semibold text-brand-600 hover:bg-brand-50 transition-colors duration-200">ИТ-аутсорсинг (партнёр)</button>
               <button onClick={() => goToPage('/remont-printerov-xerox')} className="px-6 py-3 text-left font-montserrat font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">Ремонт Xerox</button>
               <button onClick={() => goToPage('/remont-printerov-hp')} className="px-6 py-3 text-left font-montserrat font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">Ремонт HP</button>
               <button onClick={() => goToPage('/remont-printerov-canon')} className="px-6 py-3 text-left font-montserrat font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">Ремонт Canon</button>

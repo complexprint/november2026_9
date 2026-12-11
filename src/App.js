@@ -63,6 +63,7 @@ const MpsService = lazy(() => import("./pages/MpsService"));
 const PokopiynoeObsluzhivanie = lazy(() => import("./pages/PokopiynoeObsluzhivanie"));
 const KyoceraRental = lazy(() => import("./pages/KyoceraRental"));
 const ComputersAndParts = lazy(() => import("./pages/ComputersAndParts"));
+const PartnerItOutsourcing = lazy(() => import("./pages/PartnerItOutsourcing"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 const AnalyticsArticle = lazy(() => import("./pages/AnalyticsArticle"));
 const Video = lazy(() => import("./pages/Video"));
@@ -179,6 +180,7 @@ function App() {
               <Route path="/pokopiynoe-obsluzhivanie" element={<PokopiynoeObsluzhivanie />} />
               <Route path="/arenda-kyocera-m2035dn" element={<KyoceraRental />} />
               <Route path="/komputery-i-komplektuyushchie" element={<ComputersAndParts />} />
+              <Route path="/it-autsorsing-partner" element={<PartnerItOutsourcing />} />
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/analytics/:slug" element={<AnalyticsArticle />} />
               <Route path="/video" element={<Video />} />

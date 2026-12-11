@@ -32,6 +32,7 @@ export const ROUTES = [
     ],
   },
   { path: "/komputery-i-komplektuyushchie", priority: 0.9, changefreq: "weekly" },
+  { path: "/it-autsorsing-partner", priority: 0.8, changefreq: "monthly" },
   { path: "/abonentskoe-obsluzhivanie", priority: 0.95, changefreq: "monthly" },
   { path: "/razovyy-remont", priority: 0.95, changefreq: "monthly" },
   { path: "/mps-autsorsing-pechati", priority: 0.9, changefreq: "monthly" },
