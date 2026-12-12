@@ -35,6 +35,7 @@ const CorporateRequestForm = lazy(() => import("./components/corporate/Corporate
 const PrivateClientPath = lazy(() => import("./components/corporate/PrivateClientPath"));
 const Footer = lazy(() => import("./components/Footer"));
 const PromoPopup = lazy(() => import("./components/PromoPopup"));
+const TutorPopup = lazy(() => import("./components/TutorPopup"));
 
 const PROMO_POPUP_ENABLED =
   String(process.env.REACT_APP_ENABLE_PROMO_POPUP || "").toLowerCase() === "true";
@@ -200,6 +201,9 @@ function App() {
       </BrowserRouter>
       <Toaster />
       <CookieConsent />
+      <Suspense fallback={null}>
+        <TutorPopup />
+      </Suspense>
     </div>
   );
 }
