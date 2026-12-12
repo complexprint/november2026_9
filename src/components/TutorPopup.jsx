@@ -17,10 +17,7 @@ import { trackGoal } from "../utils/analytics";
  */
 
 const TUTOR_SITE = "https://alexey-deutsch.ru/";
-const PHONE = "+4368181411499";
 const PHONE_DISPLAY = "+43 681 8141 1499";
-const TELEGRAM_URL = "https://t.me/+4368181411499";
-const WHATSAPP_NUMBER = "4368181411499";
 
 const LS_LAST_SHOWN = "cp_tutor_popup_last_shown";
 const LS_VARIANT = "cp_tutor_popup_variant";
@@ -133,11 +130,7 @@ const TutorPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [variant, setVariant] = useState(VARIANTS[0]);
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [error, setError] = useState("");
   const shownRef = useRef(false);
-  const nameRef = useRef(null);
 
   const open = useCallback((trigger) => {
     if (shownRef.current) return;
@@ -223,20 +216,6 @@ const TutorPopup = () => {
     };
   }, [isOpen, close]);
 
-  const submit = (e) => {
-    e.preventDefault();
-    const digits = phone.replace(/\D/g, "");
-    if (!name.trim()) { setError("Укажите имя"); nameRef.current && nameRef.current.focus(); return; }
-    if (digits.length < 7) { setError("Укажите телефон"); return; }
-    setError("");
-    trackGoal("tutor_popup_submit", { variant: variant.id });
-    const text =
-      `Здравствуйте! Хочу записаться на бесплатный урок (с сайта complexprint.ru).\n` +
-      `Имя: ${name.trim()}\nТелефон: ${phone.trim()}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    close("submit");
-  };
-
   if (!isOpen) return null;
 
   return (
@@ -314,64 +293,34 @@ const TutorPopup = () => {
               <strong>Первое занятие бесплатно.</strong> 1500 ₽ за урок
             </div>
 
-            <form onSubmit={submit} className="mt-3 space-y-2" noValidate>
-              <input
-                ref={nameRef}
-                type="text"
-                name="name"
-                autoComplete="name"
-                placeholder="Ваше имя"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[#1A3A6C]/40"
-              />
-              <input
-                type="tel"
-                name="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                placeholder="Телефон"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-[#1A3A6C]/40"
-              />
-              {error && <div className="text-[13px] text-red-600">{error}</div>}
-              <button
-                type="submit"
-                className="w-full min-h-[44px] px-4 py-2 rounded-lg text-white font-bold text-[15px] hover:brightness-110 transition-[filter] inline-flex items-center justify-center gap-2"
-                style={{ background: "#E87722" }}
-              >
-                {variant.cta}
-                <ArrowRight size={16} />
-              </button>
-            </form>
+            <a
+              href={TUTOR_SITE}
+              target="_blank"
+              rel="noopener"
+              onClick={() => { trackGoal("tutor_popup_site", { variant: variant.id }); close("site"); }}
+              className="mt-4 w-full min-h-[44px] px-4 py-2 rounded-lg text-white font-bold text-[15px] hover:brightness-110 transition-[filter] inline-flex items-center justify-center gap-2 text-center"
+              style={{ background: "#E87722" }}
+            >
+              {variant.cta}
+              <ArrowRight size={16} />
+            </a>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
-              <a
-                href={TELEGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackGoal("tutor_popup_telegram", { variant: variant.id })}
-                className="inline-flex items-center gap-1 font-semibold hover:underline"
-                style={{ color: "#1A3A6C" }}
-              >
-                <Send size={14} /> Telegram
-              </a>
-              <a
-                href={`tel:${PHONE}`}
-                onClick={() => trackGoal("tutor_popup_phone", { variant: variant.id })}
-                className="inline-flex items-center gap-1 font-semibold hover:underline"
-                style={{ color: "#1A3A6C" }}
-              >
-                <Phone size={14} /> {PHONE_DISPLAY}
-              </a>
+            <div className="mt-3 text-[13px] text-slate-700 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <Phone size={14} style={{ color: "#1A3A6C" }} />
+                <span>Телефон / WhatsApp: <strong>{PHONE_DISPLAY}</strong></span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Send size={14} style={{ color: "#1A3A6C" }} />
+                <span>Telegram: <strong>{PHONE_DISPLAY}</strong></span>
+              </div>
             </div>
 
             <a
               href={TUTOR_SITE}
               target="_blank"
               rel="noopener"
-              onClick={() => trackGoal("tutor_popup_site", { variant: variant.id })}
+              onClick={() => { trackGoal("tutor_popup_site", { variant: variant.id }); close("site"); }}
               className="mt-2 inline-block text-[12px] text-slate-500 hover:text-slate-800 hover:underline"
             >
               Перейти на сайт репетитора → alexey-deutsch.ru
