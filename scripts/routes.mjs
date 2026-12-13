@@ -60,6 +60,18 @@ export const ROUTES = [
   { path: "/analytics", priority: 0.85, changefreq: "weekly" },
 
   {
+    path: "/analytics/zapravka-kartridzhey-razvod",
+    priority: 0.85,
+    changefreq: "monthly",
+    images: [
+      {
+        loc: "https://complexprint.ru/images/analytics/zapravka.jpg",
+        title: "Заправка картриджей — развод для ленивых: почему новый совместимый картридж в 2 раза дешевле",
+      },
+    ],
+  },
+
+  {
     path: "/analytics/mfu-vmesto-printerov-v-bolshom-ofise-adf-dupleks-finishery-edo",
     priority: 0.85,
     changefreq: "monthly",
