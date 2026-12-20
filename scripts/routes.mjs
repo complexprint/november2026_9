@@ -60,6 +60,18 @@ export const ROUTES = [
   { path: "/analytics", priority: 0.85, changefreq: "weekly" },
 
   {
+    path: "/analytics/printer-dlya-kliniki-medcentra-vrachebnaya-tajna",
+    priority: 0.85,
+    changefreq: "monthly",
+    images: [
+      {
+        loc: "https://complexprint.ru/images/analytics/klinika-pechat-cover.jpg",
+        title: "Печать в клинике: замятие в 8:12, чужие анализы в лотке и мастер «послезавтра»",
+      },
+    ],
+  },
+
+  {
     path: "/analytics/zapravka-kartridzhey-razvod",
     priority: 0.85,
     changefreq: "monthly",

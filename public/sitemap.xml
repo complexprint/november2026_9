@@ -155,6 +155,17 @@
   </url>
 
   <url>
+    <loc>https://complexprint.ru/analytics/printer-dlya-kliniki-medcentra-vrachebnaya-tajna</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://complexprint.ru/images/analytics/klinika-pechat-cover.jpg</image:loc>
+      <image:title>Печать в клинике: замятие в 8:12, чужие анализы в лотке и мастер «послезавтра»</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://complexprint.ru/analytics/zapravka-kartridzhey-razvod</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
