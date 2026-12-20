@@ -101,6 +101,11 @@ const formatDate = (iso) => {
   return `${parseInt(d, 10)} ${MONTHS_RU[parseInt(m, 10) - 1]} ${y}`;
 };
 
+// Google требует для uploadDate дату со временем и часовым поясом (ISO 8601).
+// В videos.js даты хранятся как "ГГГГ-ММ-ДД", поэтому дополняем их московским временем.
+const toSchemaDateTime = (iso) =>
+  iso.includes("T") ? iso : `${iso}T12:00:00+03:00`;
+
 const Video = () => {
   const { open: openRepairModal } = useRepairRequestModal();
 
@@ -122,7 +127,7 @@ const Video = () => {
           getVideoThumbnail(v.id, "hqdefault"),
           getVideoThumbnail(v.id, "maxresdefault"),
         ],
-        uploadDate: v.date,
+        uploadDate: toSchemaDateTime(v.date),
         duration: v.duration,
         contentUrl: getVideoUrl(v),
         embedUrl: `https://www.youtube.com/embed/${v.id}`,
